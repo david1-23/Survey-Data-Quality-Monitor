@@ -93,22 +93,3 @@ if __name__ == "__main__":
     args = [] if "ipykernel" in sys.modules else None
     a = ap.parse_args(args)
     run(a.path, a.out)
-
-
-import os
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-# Load the dataset
-data_path = os.path.join(BASE_DIR, "data", "synthetic_survey.csv")
-df = pd.read_csv(data_path)
-
-# Create the histogram
-plt.figure(figsize=(10, 6))
-sns.histplot(data=df, x="monthly_income_ksh", bins=50, kde=True, color="skyblue")
-plt.title("Distribution of Monthly Income (KSh)")
-plt.xlabel("Monthly Income (KSh)")
-plt.ylabel("Count")
-plt.grid(axis='y', linestyle='--', alpha=0.7)
-plt.show()

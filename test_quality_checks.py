@@ -7,7 +7,7 @@ def make(rows):
 
 def test_duplicates_found():
     df = make({"interview_id": ["A", "B", "B", "C"]})
-    assert set(qc.check_duplicates(df, "interview_id")) == {"B"}
+    assert set(qc.check_duplicates(df, "interview_id")["interview_id"]) == {"B"}
 
 def test_missing_share():
      df = make({"household_size": [1, None, 3, None], "monthly_income_ksh": [1,2,3,4]})
