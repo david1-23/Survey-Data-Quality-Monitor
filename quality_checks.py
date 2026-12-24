@@ -32,6 +32,12 @@ def check_outliers(df, col, k=3.0):
     iqr = q3 - q1
     low, high = q1 - k*iqr, q3 + k*iqr
     return df [(df[col] < low) | (df[col] > high)]
+
+def duration_cutoff(df, min_minutes=15, share_of_median=0.4):
+    """Interviews shorter than this many minutes are flagged."""
+    df = add_duration(df)
+    return max(min_minutes, share_of_median * df["duration_min"].median())
+
 def check_duration(df, min_minutes=15, share_of_median=0.4):
     """Flag interviews that are very short, in absolute terms or against the median"""
     df = add_duration(df)

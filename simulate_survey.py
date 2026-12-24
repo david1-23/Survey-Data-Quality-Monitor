@@ -43,6 +43,11 @@ def simulate(n = 1500, seed = 42):
     df["data_source"] = "SYNTHETIC"
     return df.sample(frac=1, random_state=seed).reset_index(drop=True)
 
+def write(out_path, n=1500, seed=42):
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    simulate(n, seed).to_csv(out_path, index=False)
+    print(f"Wrote SYNTHETIC to {out_path}")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default = 1500,)
